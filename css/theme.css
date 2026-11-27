@@ -1,0 +1,506 @@
+
+/* =========================================================
+ * theme.css —— v2.0 皮肤（《这就是江湖》风格拆解）
+ * 只做样式：不改结构、不改逻辑、不加图标。
+ * 想回滚旧皮肤：删掉 index.html 里的这一行 link 即可。
+ * ========================================================= */
+
+:root {
+  --纸: #efe6d4;
+  --纸2: #e6dbc5;
+  --墨: #3d3228;
+  --金: #c9a45c;
+  --金浅: #e0c98f;
+  --朱: #9c3b2e;
+  --夜: #1b2233;
+  --正: #4f7f3a;
+  --邪: #8a3a3a;
+  --稀: #7a4ba8;
+  --线: 1px solid rgba(201, 164, 92, .75);
+  --线粗: 2px solid var(--金);
+  --影内: inset 0 0 0 1px rgba(255, 255, 255, .5), inset 0 0 18px rgba(120, 90, 40, .12);
+  --影外: 0 2px 6px rgba(40, 30, 20, .18);
+  --圆: 2px;
+  --字距: .06em;
+  --标题字: "楷体", "KaiTi", "STKaiti", serif;
+}
+
+body {
+  background: var(--纸);
+  color: var(--墨);
+  letter-spacing: var(--字距);
+}
+
+/* ---------- 1. 页面标题条 ---------- */
+/* 用 ::before 画整条标题（内容取 data-标题），不新增 DOM */
+.页 { position: relative; padding-top: 54px; }
+
+.页::before {
+  content: attr(data-标题);
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 120px;
+  padding: 6px 34px;
+  text-align: center;
+  font-family: var(--标题字);
+  font-size: 18px;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  color: var(--金浅);
+  background: var(--夜);
+  border-top: 1px solid var(--金);
+  border-bottom: 1px solid var(--金);
+}
+
+/* 左右小角饰 */
+.页::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 100%;
+  max-width: 320px;
+  height: 34px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--金), var(--金)) left 6px top 6px / 8px 1px no-repeat,
+    linear-gradient(var(--金), var(--金)) left 6px top 6px / 1px 8px no-repeat,
+    linear-gradient(var(--金), var(--金)) right 6px top 6px / 8px 1px no-repeat,
+    linear-gradient(var(--金), var(--金)) right 6px top 6px / 1px 8px no-repeat,
+    linear-gradient(var(--金), var(--金)) left 6px bottom 6px / 8px 1px no-repeat,
+    linear-gradient(var(--金), var(--金)) left 6px bottom 6px / 1px 8px no-repeat,
+    linear-gradient(var(--金), var(--金)) right 6px bottom 6px / 8px 1px no-repeat,
+    linear-gradient(var(--金), var(--金)) right 6px bottom 6px / 1px 8px no-repeat;
+}
+
+/* ---------- 2. 卡片：双层描边 + 四角回纹 ---------- */
+.卡块, .指引卡, .委托卡, .人卡, .地点, .坊市, .卡 {
+  position: relative;
+  background: var(--纸2);
+  border: var(--线);
+  border-radius: var(--圆);
+  box-shadow: var(--影内), var(--影外);
+}
+
+.卡块::before, .卡块::after,
+.指引卡::before, .指引卡::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+/* 「⌐」形两段线：左上 / 右下 */
+.卡块::before, .指引卡::before {
+  top: 3px; left: 3px;
+  border-top: 2px solid var(--金);
+  border-left: 2px solid var(--金);
+}
+.卡块::after, .指引卡::after {
+  right: 3px; bottom: 3px;
+  border-bottom: 2px solid var(--金);
+  border-right: 2px solid var(--金);
+}
+
+/* ---------- 3. 按钮三级 ---------- */
+button {
+  border-radius: var(--圆);
+  letter-spacing: var(--字距);
+  transition: transform .1s ease, background .15s ease, border-color .15s ease;
+}
+
+/* 主按钮：深蓝渐变 + 金双边 */
+.弹层 .卡选 button:first-child, .卡选 button#继续, .卡选 button#名定 {
+  background-image: linear-gradient(180deg, #2f4b6e 0%, #1e3247 100%);
+  border: 1px solid var(--金);
+  box-shadow: var(--影内), inset 0 0 0 2px rgba(201, 164, 92, .25);
+  color: #f3e9d2;
+}
+
+/* 次按钮：米底金线墨字 */
+.弹层 .卡选 button:not(:first-child), button.用, button.练, button.小, button.去, .调钮 button {
+  background: var(--纸);
+  border: var(--线);
+  color: var(--墨);
+}
+
+/* 危险：淡红底深红字 */
+button.危险, .卡选 button.危, button[data-宗="叛宗"] {
+  background: #f0d5d2;
+  color: #a5322a;
+  border: 1px solid #8f2b24;
+}
+
+button:active:not(:disabled) { transform: scale(.98); }
+button:disabled { opacity: .55; transform: none; filter: grayscale(.35); }
+
+/* ---------- 4. 分类 chip ---------- */
+.背包签 button, .资页签 button, .调顶 button {
+  background: var(--纸);
+  border: var(--线);
+  border-radius: var(--圆);
+  color: var(--墨);
+}
+
+.背包签 button.开, .资页签 button.开 {
+  position: relative;
+  background: var(--朱);
+  color: var(--金浅);
+  border-color: var(--朱);
+}
+
+/* 选中项左侧尖角 */
+.背包签 button.开::before, .资页签 button.开::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: var(--朱);
+}
+
+/* ---------- 5. 弹层：纸纹 + 回纹 + 切角木牌关闭 ---------- */
+.弹层框 .卡 {
+  background-image:
+    repeating-linear-gradient(135deg, rgba(120, 90, 40, .045) 0 2px, transparent 2px 6px);
+  border: var(--线);
+  border-radius: var(--圆);
+}
+
+.弹层框 .卡题 {
+  font-family: var(--标题字);
+  letter-spacing: .2em;
+  color: var(--墨);
+  border-bottom: 1px solid rgba(201, 164, 92, .55);
+  padding-bottom: 8px;
+}
+
+/* 关闭按钮做成切角木牌（替代 ✕ 字形） */
+.弹层 .切角, .弹层框 button.关, #人物关, #记录关, #地图关, #装备关, #背包关, #存档关, #关于关, #知道了, #继续 {
+  background: linear-gradient(180deg, #d8b878 0%, #b8914d 100%);
+  color: #2b2118;
+  border: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  min-height: 44px;
+}
+
+/* ---------- 6. 底部页签 ---------- */
+.页签 {
+  background: linear-gradient(180deg, rgba(230, 219, 197, .98), rgba(214, 201, 175, .98));
+  border-top: 1px solid rgba(201, 164, 92, .7);
+}
+
+.页签 button {
+  color: rgba(61, 50, 40, .62);
+  background: transparent;
+  border: 0;
+  position: relative;
+}
+
+.页签 button.活 {
+  color: var(--朱);
+  background: rgba(156, 59, 46, .06);
+}
+
+.页签 button.活::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 4px;
+  height: 2px;
+  background: var(--金);
+}
+
+/* ---------- 7. 数值染色 ---------- */
+.数.正, .正 { color: var(--正); }
+.数.耗, .耗 { color: var(--朱); }
+.数.稀, .稀 { color: var(--稀); }
+.数.金, .金 { color: var(--金); }
+.香火 { color: var(--金); }
+
+/* ---------- 8. 分隔线：—— 文字 —— ---------- */
+.块题 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 0;
+  color: var(--墨);
+  letter-spacing: .18em;
+}
+
+.块题::before, .块题::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 164, 92, .9), transparent);
+}
+
+/* ---------- 9. 动效 ---------- */
+@keyframes 上滑 {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.弹层框 .卡,
+.选层,
+.调试页 {
+  animation: 上滑 .18s ease-out;
+}
+
+.页 {
+  animation: 淡入 .12s ease-out;
+}
+
+@keyframes 淡入 {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .弹层框 .卡, .选层, .调试页, .页 { animation: none !important; }
+  button { transition: none !important; }
+  button:active:not(:disabled) { transform: none !important; }
+}
+
+/* ---------- 10. 对比度与可读性 ---------- */
+.小字, .地属, .属性来, .人卡文, .调诊 {
+  color: #5b4f42;   /* 对 --纸 的对比度约 5.4:1 */
+}
+
+.卡块 .小字, .委托卡 .小字 { color: #5b4f42; }
+
+/* 桌面：标题条位置微调，避免与内容挤在一起 */
+@media (min-width: 769px) {
+  .页 { padding-top: 58px; }
+}
+
+
+/* ---------- v2.0 追加：背包页三段式 ---------- */
+.背人 { display: flex; gap: 12px; align-items: center; }
+
+.圆头 {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--标题字);
+  font-size: 24px;
+  color: var(--金浅);
+  background: radial-gradient(circle at 35% 30%, #3a4a63, #1b2233);
+  border: 2px solid var(--金);
+}
+
+.背人信息 { flex: 1; min-width: 0; }
+
+.背装 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.背装格 {
+  border: var(--线);
+  border-radius: var(--圆);
+  background: var(--纸);
+  padding: 6px 8px;
+  font-size: 12.5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.背装槽 { color: var(--墨淡, #5b4f42); margin-right: 6px; }
+
+.背属格 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.背属行 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+/* 手机：上半堆叠、属性两列 */
+@media (max-width: 480px) {
+  .背人 { gap: 10px; }
+  .背装 { grid-template-columns: 1fr; }
+  .背属格 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* v2.0：背包人物卡里的三个装备格（可点开换装） */
+button.背装格 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--纸);
+  border: var(--线);
+  border-radius: var(--圆);
+  white-space: normal;
+  line-height: 1.45;
+}
+
+button.背装格 .背装数 {
+  flex: 1 1 100%;
+  font-size: 11.5px;
+  color: #5b4f42;
+}
+
+/* v2.0 修复：背包页人物区的装备行在 flex 容器里高度塌成 0，导致无法点击 */
+#背包人物 .装备行,
+#背包人物 button[data-装备槽] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 4px;
+  box-sizing: border-box;
+}
+#背包人物 .行组 { width: 100%; display: block; }
+
+
+/* ---------- v2.0.1 修正：行动按钮（打坐/闭关/采药/历练…）改回米底金边 ----------
+   原来把它们套成深蓝主按钮，满屏深蓝块、字压在深底上难读，
+   主按钮样式只留给弹层里真正的"确认/继续"。
+   禁用的行动按钮保持灰化，但仍可分辨。 */
+.行动格 button.行动 {
+  background: linear-gradient(180deg, #f7efdd 0%, #efe3c9 100%);
+  background-image: linear-gradient(180deg, #f7efdd 0%, #efe3c9 100%);
+  color: var(--墨);
+  border: 1px solid rgba(201, 164, 92, .85);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .65), 0 1px 2px rgba(60, 45, 25, .10);
+}
+.行动格 button.行动 b,
+.行动格 button.行动 .标题,
+.行动格 button.行动 .名 {
+  color: var(--墨);
+}
+.行动格 button.行动 .小字,
+.行动格 button.行动 .说,
+.行动格 button.行动 span:not(.数) {
+  color: #7a6a55;
+}
+.行动格 button.行动:hover:not(:disabled) {
+  background-image: linear-gradient(180deg, #fff8e6 0%, #f4ead2 100%);
+}
+.行动格 button.行动:active:not(:disabled) {
+  transform: scale(.985);
+}
+.行动格 button.行动:disabled {
+  background-image: linear-gradient(180deg, #eee7d8 0%, #e6dccb 100%);
+  color: #9a8f7d;
+  border-color: rgba(201, 164, 92, .4);
+  box-shadow: none;
+}
+
+
+/* v2.1：整块重绘时的淡入过渡（配 界面.写HTML 使用） */
+#背包体, #功法体, #宗门体, #委托体, #地图体, #左栏, .页, .调身 {
+  transition: opacity .12s ease;
+}
+
+
+/* ================= v2.1：目标行 / 跑马灯 / 菱形标签 / 点评 ================= */
+
+.目标行 {
+  display: block;
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-family: var(--标题字);
+  font-size: 14px;
+  letter-spacing: .08em;
+  color: var(--墨);
+  background: linear-gradient(180deg, rgba(224,201,143,.35), rgba(224,201,143,.12));
+  border: 1px solid var(--金);
+  border-radius: var(--圆);
+  box-shadow: var(--影内);
+}
+
+.公告条 {
+  overflow: hidden;
+  white-space: nowrap;
+  margin-bottom: 8px;
+  padding: 4px 0;
+  border-top: 1px solid rgba(201,164,92,.5);
+  border-bottom: 1px solid rgba(201,164,92,.5);
+  background: rgba(239,230,212,.6);
+}
+
+.公告跑 {
+  display: inline-block;
+  padding-left: 100%;
+  font-size: 13px;
+  color: #5b4f42;
+  animation: 跑马 15s linear infinite;
+}
+
+.公告跑 i { font-style: normal; }
+
+@keyframes 跑马 {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .公告跑 { animation: none; padding-left: 8px; }
+}
+
+/* B5：菱形/切角地点标签 */
+.地菱 {
+  position: relative;
+  display: inline-block;
+  padding: 2px 12px;
+  font-weight: normal;
+  font-size: 13.5px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+}
+
+.地菱.开 {
+  background: rgba(156, 59, 46, .12);
+  color: var(--朱);
+  border: 1px solid var(--朱);
+}
+
+.地菱.锁 {
+  background: rgba(120, 112, 100, .12);
+  color: #8a8377;
+  border: 1px solid #a89f90;
+}
+
+.点语 {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6f6355;
+  font-style: normal;
+}
+
+/* B4：被拦按钮仍可点，给个“灰但不死”的观感 */
+button[aria-disabled="true"] {
+  opacity: .55;
+  filter: grayscale(.3);
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F4E3D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="玄衡界">
+  <meta name="format-detection" content="telephone=no">
+  <title>玄衡界 · 霁川纪</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+  <!-- v1.7 开始页：纯 CSS 山水（远山剪影 + 雾 + 月），不引任何图片/字体 -->
+  <div id="开场" class="开场">
+    <div class="山水">
+      <div class="月"></div>
+      <div class="雾 雾一"></div>
+      <div class="雾 雾二"></div>
+      <div class="远山 山三"></div>
+      <div class="远山 山二"></div>
+      <div class="远山 山一"></div>
+    </div>
+
+    <div class="开场内">
+      <h1>玄衡界</h1>
+      <p class="开场副">霁川纪 · 天衡历四百一十七年<br>灵潮在退，山门还开着。</p>
+
+      <div class="开场钮">
+        <button id="新游戏" class="大">新的开始</button>
+        <button id="继续游戏" class="大 次要">继续修行</button>
+        <button id="读档钮开场" class="大 次要">读档</button>
+        <button id="关于钮" class="大 次要">关于</button>
+      </div>
+
+      <p id="存档摘要" class="存档摘要"></p>
+    </div>
+  </div>
+
+  <!-- v1.8：六页分栏。手机上页签在底部（拇指够得到），桌面上在顶部，同一个 DOM。 -->
+  <div id="主界面" class="主界面 隐藏">
+    <header class="顶栏">
+      <div class="顶栏段">
+        <span id="姓名" class="姓名">无名</span>
+        <span id="境界" class="境界">炼气一层</span>
+      </div>
+      <div class="顶栏段 中">
+        <span id="日期"></span>
+        <span id="年岁"></span>
+      </div>
+      <div class="顶栏段 右">
+        <span id="灵石"></span>
+      </div>
+    </header>
+
+    <nav id="页签" class="页签">
+      <button data-页="修行" class="活">修行</button>
+      <button data-页="背包">背包</button>
+      <button data-页="功法">功法</button>
+      <button data-页="宗门">宗门</button>
+      <button data-页="委托">委托</button>
+      <button data-页="地图">地图</button>
+      <i id="事件点" class="事件点 隐藏"></i>
+    </nav>
+
+    <!-- 修行页：日志在上、地点与行动在下；坊市/行商也放这一页 -->
+    <section id="页-修行" class="页 活" data-标题="修行">
+      <div class="指引卡 隐藏" id="指引卡"></div>
+
+      <button id="当前目标" class="目标行"></button>
+      <div id="公告条" class="公告条 隐藏"><span class="公告跑">📢 <i id="公告文"></i></span></div>
+
+      <div id="元气条" class="元气条"></div>
+
+      <div id="日志区" class="日志区">
+        <div class="日志头">
+          <span class="日志题">发生了什么</span>
+          <span class="底钮">
+            <button id="存档钮" class="小">存档</button>
+            <button id="读档钮" class="小">读档</button>
+            <button id="删档钮" class="小 危险">删档</button>
+          </span>
+        </div>
+        <div id="日志" class="日志"></div>
+      </div>
+
+      <div id="地点" class="地点"></div>
+      <div id="行动" class="行动格"></div>
+      <div id="坊市" class="坊市 隐藏"></div>
+    </section>
+
+    <section id="页-属性" class="页" data-标题="属性"><div id="左栏" class="栏"></div></section>
+    <section id="页-背包" class="页" data-标题="背包"><div id="背包体" class="栏"></div></section>
+    <section id="页-人物" class="页" data-标题="人物"><div id="人物体" class="栏"></div></section>
+    <section id="页-功法" class="页" data-标题="功法"><div id="功法体" class="栏"></div></section>
+    <section id="页-宗门" class="页" data-标题="宗门"><div id="宗门体" class="栏"></div></section>
+    <section id="页-委托" class="页" data-标题="委托"><div id="委托体" class="栏"></div></section>
+    <section id="页-地图" class="页" data-标题="地图"><div id="地图体" class="栏"></div></section>
+  </div>
+
+  <div id="弹层" class="弹层 隐藏">
+    <div id="弹层框" class="弹层框"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/data-equip.js"></script>
+  <script src="js/data-events.js"></script>
+  <script src="js/data-历练.js"></script>
+  <script src="js/data-宗门.js"></script>
+  <script src="js/data-委托.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/规则.js"></script>
+  <script src="js/事件.js"></script>
+  <script src="js/行动.js"></script>
+  <script src="js/存档.js"></script>
+  <script src="js/界面.js"></script>
+  <script src="js/主.js"></script>
+</body>
+</html>

@@ -1,0 +1,1645 @@
+/* 修仙 —— 纸、墨、朱砂。没有图片，全部靠排版。 */
+
+:root {
+  --纸: #f4efe6;
+  --纸深: #eae2d5;
+  --墨: #2b2b2b;
+  --墨淡: #6b6459;
+  --线: #d8cfc0;
+  --朱: #9c3b2e;
+  --青: #3f5c50;
+  --字: "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--纸);
+  color: var(--墨);
+  font-family: var(--字);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.隐藏 {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--墨);
+  background: transparent;
+  border: 1px solid var(--线);
+  border-radius: 2px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--墨淡);
+  background: rgba(0, 0, 0, .03);
+}
+
+button:disabled {
+  color: #b7afa1;
+  border-color: var(--纸深);
+  cursor: default;
+}
+
+/* ---- 开场 ---- */
+
+.开场 {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.开场内 {
+  text-align: center;
+  max-width: 420px;
+}
+
+.开场 h1 {
+  font-size: 56px;
+  font-weight: normal;
+  letter-spacing: .5em;
+  margin: 0 0 4px;
+  text-indent: .5em;
+}
+
+.开场副 {
+  color: var(--墨淡);
+  margin: 0 0 40px;
+  line-height: 2;
+}
+
+.开场钮 {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+button.大 {
+  font-size: 15px;
+  padding: 9px 32px;
+  letter-spacing: .2em;
+}
+
+.次要 {
+  color: var(--墨淡);
+}
+
+.存档摘要 {
+  color: var(--墨淡);
+  font-size: 13px;
+  margin-top: 24px;
+  min-height: 22px;
+}
+
+/* ---- 主界面 ---- */
+
+.主界面 {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.顶栏 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--线);
+  background: var(--纸深);
+  flex-wrap: wrap;
+}
+
+.顶栏段 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.顶栏段.中 {
+  color: var(--墨淡);
+  font-size: 13px;
+  gap: 16px;
+}
+
+.顶栏段.右 {
+  font-size: 13px;
+  color: var(--墨淡);
+}
+
+.姓名 {
+  font-size: 17px;
+}
+
+.境界 {
+  color: var(--朱);
+  font-size: 13px;
+  border: 1px solid var(--朱);
+  border-radius: 2px;
+  padding: 0 6px;
+  opacity: .85;
+}
+
+.三栏 {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 0;
+  min-height: 0;
+}
+
+.栏 {
+  overflow-y: auto;
+  padding: 18px;
+  min-height: 0;
+}
+
+.左栏 {
+  border-right: 1px solid var(--线);
+}
+
+.右栏 {
+  border-left: 1px solid var(--线);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 12px;
+}
+
+/* ---- 块 ---- */
+
+.块 {
+  margin-bottom: 22px;
+}
+
+.块题 {
+  font-size: 12px;
+  color: var(--墨淡);
+  letter-spacing: .2em;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--纸深);
+}
+
+.行 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 14px;
+}
+
+.行.空 {
+  color: #b7afa1;
+}
+
+.行.素 {
+  color: var(--墨淡);
+  font-size: 13px;
+}
+
+.行.病 span:first-child {
+  color: var(--朱);
+}
+
+.数 {
+  color: var(--墨淡);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.小字 {
+  font-size: 12px;
+  color: var(--墨淡);
+  margin-top: 4px;
+}
+
+.小字.提示 {
+  color: var(--朱);
+}
+
+.进度 {
+  height: 4px;
+  background: var(--纸深);
+  margin: 6px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.进度 i {
+  display: block;
+  height: 100%;
+  background: var(--青);
+  transition: width .3s;
+}
+
+button.加点 {
+  padding: 0 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--朱);
+  border-color: var(--朱);
+  opacity: .7;
+}
+
+button.用 {
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--墨淡);
+}
+
+/* 【v1.5】功法行里的「练」：小、贴着数字，不要把它做成一个大按钮——
+   左栏本来就是一列干货，按钮一大就把行高打乱。 */
+button.练 {
+  padding: 0 7px;
+  margin-left: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--朱);
+  border-color: rgba(156, 59, 46, .3);
+  vertical-align: baseline;
+}
+button.练:hover:not(:disabled) {
+  border-color: var(--朱);
+}
+
+/* 余寿告急：顶栏那一行变朱色。 */
+#年岁.寿紧 {
+  color: var(--朱);
+}
+
+/* ---- 中栏 ---- */
+
+.中栏 {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.坊 {
+  min-width: 0;
+}
+
+.地点 {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--纸深);
+  margin-bottom: 16px;
+}
+
+.地名 {
+  font-size: 22px;
+  letter-spacing: .1em;
+}
+
+.行动格 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+button.行动 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 9px 12px;
+  line-height: 1.5;
+}
+
+button.行动 b {
+  font-weight: normal;
+  font-size: 15px;
+}
+
+button.行动 span {
+  font-size: 12px;
+  color: var(--墨淡);
+}
+
+/* 打坐：三段式（可打坐 / 进行中 / 休息）。进度条自己就长在按钮里，
+   这样 100ms 心跳只改一条宽度与一行小字，不动整页布局。 */
+button.行动.打坐钮 {
+  position: relative;
+  overflow: hidden;
+}
+
+.坐条 {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 6px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.坐条 > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--墨淡);
+  /* 11-25：倒计时从 1 秒一跳改成连续缩，手机上看着不再“一顿一顿” */
+  transition: width 0.18s linear;
+  will-change: width;
+}
+
+button.行动.打坐钮.阶段-进行中 {
+  border-color: var(--墨);
+}
+
+button.行动.打坐钮.阶段-进行中 .坐条 > i {
+  background: var(--墨);
+}
+
+button.行动.打坐钮.阶段-待结算 {
+  border-color: var(--墨);
+  box-shadow: inset 0 0 0 1px var(--墨);
+}
+
+button.行动.打坐钮.阶段-休息 .坐条 > i {
+  background: var(--墨淡);
+  opacity: 0.45;
+}
+
+button.行动.打坐钮.阶段-休息 span,
+button.行动.打坐钮:disabled span {
+  color: var(--墨淡);
+}
+
+.坊市 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 14px;
+  border: 1px solid var(--纸深);
+}
+
+.去处 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button.去 {
+  padding: 5px 14px;
+  font-size: 13px;
+}
+
+button.去.在此 {
+  border-color: var(--青);
+  color: var(--青);
+  opacity: .6;
+}
+
+/* ---- 日志 ---- */
+
+/* ---- 日志（v1.4 搬到顶部） ---- */
+
+/* 日志区：时间状态条之下、行动之上。桌面固定高度，内部滚动；
+   高度按“6—8 行”定，不跟着内容长——否则一条长日志会把行动按钮顶出屏。 */
+.日志区 {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 176px;
+  padding: 8px 20px 6px;
+  border-bottom: 1px solid var(--线);
+  background: rgba(234, 226, 213, .45);
+  min-height: 0;
+}
+
+.日志头 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--纸深);
+  flex: 0 0 auto;
+}
+
+.日志题 {
+  font-size: 12px;
+  color: var(--墨淡);
+  letter-spacing: .2em;
+}
+
+.日志区 .底钮 {
+  display: flex;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.日志区 .底钮 button {
+  flex: 0 0 auto;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+.日志 {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.9;
+  min-height: 0;
+  padding: 6px 4px 2px 0;
+}
+
+/* 最新一条永远在下面：渲染完自动滚到底，玩家不用找。 */
+.日志 .条:last-child {
+  color: var(--墨);
+}
+
+.顶钮 {
+  font-size: 12px;
+  padding: 3px 12px;
+  color: var(--青);
+  border-color: rgba(63, 92, 80, .4);
+}
+
+/* ---- 人物面板 ---- */
+
+.档案 {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.头像 {
+  flex: 0 0 56px;
+  height: 56px;
+  border: 1px solid var(--线);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--青);
+  background: var(--纸深);
+}
+
+.档案名 {
+  font-size: 18px;
+  letter-spacing: .1em;
+}
+
+.标签 {
+  display: inline-block;
+  font-size: 11.5px;
+  color: var(--墨淡);
+  border: 1px solid var(--线);
+  border-radius: 2px;
+  padding: 0 6px;
+  margin: 4px 4px 0 0;
+}
+
+.名录 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.人卡 {
+  border-left: 2px solid var(--纸深);
+  padding: 4px 0 4px 10px;
+}
+
+.人卡.未见 {
+  color: #b7afa1;
+  border-left-color: var(--纸深);
+}
+
+.人卡.识 {
+  border-left-color: var(--青);
+}
+
+.人卡.仇 {
+  border-left-color: var(--朱);
+}
+
+.人卡题 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.人卡文 {
+  font-size: 12px;
+  color: var(--墨淡);
+  line-height: 1.7;
+}
+
+.好感 {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.好感.正 { color: var(--青); }
+.好感.负 { color: var(--朱); }
+
+/* NPC 登场卡：符号做头像，不用图片 */
+.登场 {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.登场符 {
+  flex: 0 0 64px;
+  height: 64px;
+  border: 1px solid var(--朱);
+  color: var(--朱);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  opacity: .85;
+}
+
+.条 {
+  margin-bottom: 6px;
+  padding-left: 10px;
+  border-left: 2px solid transparent;
+}
+
+.条.起 {
+  color: var(--墨淡);
+}
+
+.条.得 {
+  color: var(--青);
+  border-left-color: var(--青);
+}
+
+.条.坏 {
+  color: var(--朱);
+  border-left-color: var(--朱);
+}
+
+.底钮 {
+  display: flex;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--纸深);
+  margin-top: 10px;
+}
+button.小 {
+  flex: 1;
+  padding: 4px 0;
+  font-size: 12px;
+  color: var(--墨淡);
+}
+
+button.危险 {
+  color: var(--朱);
+  border-color: rgba(156, 59, 46, .35);
+}
+
+/* ---- 弹层 ---- */
+
+.弹层 {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 43, 43, .28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10;
+}
+
+.弹层框 {
+  width: 100%;
+  max-width: 520px;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.卡 {
+  background: var(--纸);
+  border: 1px solid var(--线);
+  padding: 26px 28px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .04);
+}
+
+.卡题 {
+  font-size: 19px;
+  letter-spacing: .1em;
+  margin-bottom: 14px;
+}
+
+.卡文 p {
+  margin: 0 0 10px;
+  line-height: 1.95;
+}
+
+.卡效 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 14px 0 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--纸深);
+}
+
+.卡效 span {
+  font-size: 12px;
+  color: var(--青);
+}
+
+.卡选 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.卡选 button {
+  text-align: left;
+  padding: 9px 14px;
+}
+
+.卡.终 .卡文 {
+  line-height: 2.1;
+}
+
+/* ---- 窄屏 ---- */
+
+@media (max-width: 920px) {
+  .三栏 {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .左栏 {
+    border-right: none;
+    border-bottom: 1px solid var(--线);
+  }
+
+  .右栏 {
+    border-left: none;
+    border-top: 1px solid var(--线);
+    height: 320px;
+  }
+
+  .栏 {
+    overflow: visible;
+  }
+
+  .日志 {
+    max-height: 240px;
+  }
+}
+
+/* ---- 闭关 · 沉淀 · 挂机 ---- */
+.进度.细 { height: 2px; margin: 4px 0 0; }
+.待沉淀 { margin-top: 6px; }
+.待沉淀 .小字 { color: var(--墨淡); }
+.待沉淀.超 .小字 { color: var(--朱); }
+.待沉淀.超 .进度 i { background: var(--朱); }
+
+.闭关条 {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 2px;
+  border-left: 3px solid var(--青);
+  background: rgba(63, 92, 80, .06);
+  font-size: 12.5px;
+  color: var(--墨淡);
+}
+.闭关条 b { font-weight: normal; color: var(--青); font-size: 13px; }
+.闭关条.挂 { border-left-color: var(--朱); background: rgba(156, 59, 46, .06); }
+.闭关条.挂 b { color: var(--朱); }
+
+button.行动.开 {
+  border-color: var(--朱);
+  color: var(--朱);
+}
+button.行动.开 span { color: var(--朱); opacity: .75; }
+
+
+/* ---- v1.6：按天日志 ---- */
+
+.日题 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0 5px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--纸深);
+  font-size: 12px;
+  color: var(--墨淡);
+  letter-spacing: .04em;
+}
+
+.日题 b {
+  font-weight: normal;
+  color: var(--墨);
+  font-size: 13px;
+}
+
+/* 同一天的多条：靠左侧细线串起来，看得出先后 */
+.日志 .条 + .条 {
+  margin-top: 2px;
+}
+
+/* ---- v1.6：地图 ---- */
+
+.地图卡 { max-width: 620px; }
+
+.地图注 {
+  font-size: 12px;
+  color: var(--墨淡);
+  margin-bottom: 10px;
+}
+
+.地带 { margin-bottom: 14px; }
+
+.带题 {
+  font-size: 12px;
+  color: var(--墨淡);
+  letter-spacing: .2em;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--纸深);
+}
+
+.地点列 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+button.地点卡 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 8px 10px;
+  line-height: 1.5;
+}
+
+button.地点卡.在此 {
+  border-color: var(--青);
+  background: rgba(63, 92, 80, .05);
+}
+
+button.地点卡.锁 {
+  color: #b7afa1;
+  border-style: dashed;
+}
+
+.地行 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.在标 {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--青);
+  border: 1px solid var(--青);
+  padding: 0 4px;
+}
+
+.地属 {
+  font-size: 11.5px;
+  color: var(--墨淡);
+}
+
+.地锁 {
+  font-size: 11.5px;
+  color: var(--朱);
+}
+
+/* ---- v1.6：记录 ---- */
+
+.记录卡 { max-width: 620px; }
+
+.记录搜 input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+  border: 1px solid var(--线);
+  background: var(--纸);
+  color: var(--墨);
+  border-radius: 2px;
+}
+
+.记录列 {
+  max-height: 46vh;
+  overflow-y: auto;
+  margin: 10px 0 4px;
+  padding-right: 4px;
+}
+
+.日条 {
+  border-left: 2px solid var(--纸深);
+  padding: 4px 0 4px 10px;
+  cursor: pointer;
+}
+
+.日行 {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.日行 span { font-size: 11.5px; color: var(--墨淡); }
+
+.日详 { display: none; margin-top: 4px; }
+
+.日条.开 .日详 { display: block; }
+
+.日详 p {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--墨淡);
+}
+
+.空记 {
+  font-size: 12.5px;
+  color: var(--墨淡);
+  padding: 10px 0;
+}
+
+/* ---- v1.6：择资质 ---- */
+
+.资质卡 { max-width: 560px; }
+
+.资页签 {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.资页签 button {
+  flex: 1;
+  font-size: 13px;
+  padding: 6px 0;
+  color: var(--墨淡);
+}
+
+.资页签 button.开 {
+  color: var(--墨);
+  border-color: var(--墨);
+}
+
+.资注 {
+  font-size: 12px;
+  color: var(--墨淡);
+  margin-bottom: 10px;
+}
+
+button.资组 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+button.资组.选 {
+  border-color: var(--朱);
+  background: rgba(156, 59, 46, .04);
+}
+
+.资行 {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.资行 i {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--青);
+}
+
+.资表 { margin: 8px 0; }
+
+.资行编辑 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.资名 { width: 46px; color: var(--墨淡); }
+
+.资值 {
+  min-width: 40px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+button.资减, button.资加 {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.资附 {
+  font-size: 11.5px;
+  color: var(--墨淡);
+  margin-left: auto;
+}
+
+.资结算 {
+  font-size: 13px;
+  color: var(--朱);
+  padding: 6px 0;
+}
+
+.资结算.满 { color: var(--青); }
+
+.资预览 {
+  font-size: 12.5px;
+  color: var(--墨淡);
+  padding: 4px 0 2px;
+}
+
+.资预览 b { color: var(--青); font-weight: normal; }
+
+.资错 {
+  font-size: 12px;
+  color: var(--朱);
+  padding-bottom: 4px;
+}
+
+
+/* ================= v1.7：开始页（纯 CSS 山水） ================= */
+
+.开场 {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 山水：三层远山剪影 + 两个月牙/日 + 两层雾。
+   全部用渐变与 clip-path，不引图片、不加载字体。 */
+.山水 {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #efe7d8 0%, #e7e0d2 38%, #dfd8c9 62%, #d7cfbe 100%);
+  pointer-events: none;
+}
+
+.月 {
+  position: absolute;
+  top: 12%;
+  right: 16%;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffdf6 0%, #f4ead2 55%, #e8dcc0 100%);
+  box-shadow: 0 0 60px 18px rgba(244, 234, 210, .55);
+  opacity: .95;
+}
+
+.远山 {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+}
+
+.山三 {
+  height: 46%;
+  background: #c9c2b2;
+  clip-path: polygon(0 100%, 0 62%, 12% 40%, 24% 58%, 36% 30%, 50% 52%, 62% 26%, 76% 50%, 88% 34%, 100% 56%, 100% 100%);
+  opacity: .55;
+}
+
+.山二 {
+  height: 36%;
+  background: #a8a292;
+  clip-path: polygon(0 100%, 0 70%, 10% 52%, 22% 68%, 34% 44%, 48% 64%, 60% 40%, 74% 62%, 86% 46%, 100% 66%, 100% 100%);
+  opacity: .6;
+}
+
+.山一 {
+  height: 26%;
+  background: #6f6b5c;
+  clip-path: polygon(0 100%, 0 76%, 14% 60%, 28% 74%, 40% 52%, 54% 72%, 68% 54%, 82% 70%, 100% 58%, 100% 100%);
+  opacity: .75;
+}
+
+.雾 {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  height: 22%;
+  background: linear-gradient(180deg, rgba(250, 246, 236, 0) 0%, rgba(250, 246, 236, .85) 55%, rgba(250, 246, 236, 0) 100%);
+  filter: blur(2px);
+}
+
+.雾一 { bottom: 22%; opacity: .85; }
+.雾二 { bottom: 8%; height: 16%; opacity: .6; }
+
+.开场内 {
+  position: relative;
+  z-index: 2;
+}
+
+.开场 h1 {
+  color: #2b2b2b;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .6);
+}
+
+.开场副 {
+  color: #5c5749;
+}
+
+.开场钮 {
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 260px;
+  margin: 0 auto;
+  gap: 10px;
+}
+
+.开场钮 button {
+  width: 100%;
+  min-height: 46px;
+  background: rgba(250, 246, 236, .72);
+  backdrop-filter: blur(2px);
+}
+
+.开场钮 button:first-child {
+  border-color: #9c3b2e;
+  color: #9c3b2e;
+  background: rgba(255, 250, 244, .85);
+}
+
+/* ================= v1.7：取名 / 存档 / 背包 / 行商 ================= */
+
+.取名卡 { max-width: 440px; }
+
+.命名框 {
+  width: 100%;
+  font-family: inherit;
+  font-size: 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--线);
+  background: var(--纸);
+  color: var(--墨);
+  letter-spacing: .12em;
+  border-radius: 2px;
+}
+
+.建议名 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+
+.建议名 button {
+  font-size: 12px;
+  padding: 3px 10px;
+  color: var(--墨淡);
+}
+
+.存档卡 { max-width: 520px; }
+
+.槽 {
+  border: 1px solid var(--纸深);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.槽.在 {
+  border-color: var(--青);
+  background: rgba(63, 92, 80, .04);
+}
+
+.槽行 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.槽空 { font-size: 12px; color: #b7afa1; }
+.槽略 { font-size: 12px; color: var(--墨淡); }
+.槽细 { font-size: 11.5px; color: var(--墨淡); margin-top: 2px; }
+
+.槽钮 {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.槽钮 button {
+  flex: 1;
+  font-size: 12px;
+  padding: 4px 0;
+}
+
+/* 背包 */
+.背包卡 { max-width: 620px; }
+
+.背包签 {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.背包签 button {
+  flex: 0 0 auto;
+  font-size: 12px;
+  padding: 4px 10px;
+  color: var(--墨淡);
+}
+
+.背包签 button.开 {
+  color: var(--墨);
+  border-color: var(--墨);
+}
+
+.背包列 {
+  max-height: 44vh;
+  overflow-y: auto;
+}
+
+.背包行 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--纸深);
+  font-size: 13.5px;
+}
+
+.背包行 span:first-child { flex: 1; }
+.背包行 .数 { font-size: 12px; }
+
+/* 行商货架 */
+.货架 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+button.货卡 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 8px 10px;
+  border-left-width: 3px;
+  line-height: 1.5;
+}
+
+button.货卡.罄 {
+  opacity: .45;
+  border-style: dashed;
+}
+
+.货行 {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13.5px;
+}
+
+.货行 i {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--墨淡);
+}
+
+.货细 { font-size: 11.5px; color: var(--墨淡); }
+
+/* 功法行里的品阶小签 */
+.品阶 {
+  font-style: normal;
+  font-size: 10.5px;
+  border: 1px solid currentColor;
+  padding: 0 4px;
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+
+/* 装备行：点开换装 */
+button.装备行 {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--纸深);
+  border-radius: 0;
+  padding: 3px 0;
+  background: transparent;
+  text-align: left;
+}
+
+button.装备行:hover:not(:disabled) {
+  background: rgba(0, 0, 0, .03);
+}
+
+/* 顶栏按钮多了，收一点 */
+.顶钮 {
+  font-size: 11.5px;
+  padding: 3px 9px;
+}
+
+
+/* v1.7.1：功法行——品阶签紧跟名字，位次用小字灰 */
+.功法行 .功法名 {
+  display: inline-block;
+  white-space: normal;
+}
+.功法行 .品阶 {
+  margin: 0 2px 0 0;
+}
+.功法行 .功法位 {
+  font-size: 11px;
+  color: var(--墨淡);
+}
+
+
+/* v1.7.1：功法行两行式——第一行名字+品阶，第二行位次/层数/练 */
+.功法行 {
+  display: block;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--纸深);
+}
+.功法行 .功法名行 {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 14px;
+}
+.功法行 .功法数行 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--墨淡);
+}
+.功法行 .功法位 {
+  font-size: 11px;
+  color: var(--墨淡);
+}
+.功法行 .练 {
+  margin-left: auto;
+}
+
+
+/* ================= v1.8：六页分栏 + 手机美学 ================= */
+
+/* 页：同一时间只显示一个 */
+.页 { display: none; padding: 16px; }
+.页.活 { display: block; }
+
+/* —— 页签（桌面：顶部一行） —— */
+.页签 {
+  display: flex;
+  gap: 6px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--线);
+  background: var(--纸深);
+  position: relative;
+}
+
+.页签 button {
+  flex: 1;
+  min-height: 40px;
+  font-size: 14px;
+  letter-spacing: .1em;
+  color: var(--墨淡);
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+}
+
+.页签 button.活 {
+  color: var(--墨);
+  background: var(--纸);
+  border-color: var(--线);
+}
+
+/* 事件红点：挂在“修行”页签右上角 */
+.事件点 {
+  position: absolute;
+  right: 22px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--朱);
+  box-shadow: 0 0 0 2px var(--纸深);
+}
+
+/* 卡片块：属性页/功法页/背包页共用 */
+.卡块 {
+  background: var(--纸);
+  border: 1px solid var(--线);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.卡块 .块题 {
+  border-bottom: 1px solid var(--纸深);
+  margin-bottom: 8px;
+}
+
+/* 属性页：名字 / 数值 / 来源 */
+.属性行 {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  grid-template-areas: "名 数" "来 来";
+  gap: 2px 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--纸深);
+}
+
+.属性行:last-child { border-bottom: 0; }
+.属性名 { grid-area: 名; color: var(--墨淡); font-size: 13px; }
+.属性数 { grid-area: 数; text-align: right; font-variant-numeric: tabular-nums; }
+.属性来 { grid-area: 来; font-size: 12px; color: var(--墨淡); }
+
+/* 人物页：好感条 */
+.好条 {
+  height: 4px;
+  background: var(--纸深);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 4px 0 6px;
+}
+
+.好条 i {
+  display: block;
+  height: 100%;
+  background: var(--青);
+}
+
+.人卡.仇 .好条 i { background: var(--朱); }
+
+/* 装备槽里的套装签 */
+.套签 {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--墨淡);
+  margin-left: 6px;
+}
+
+/* 新手指引卡 */
+.指引卡 {
+  border: 1px solid rgba(63, 92, 80, .35);
+  background: rgba(63, 92, 80, .06);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.指引头 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--墨淡);
+}
+
+.指引头 b { font-weight: normal; color: var(--青); font-size: 14px; }
+.指引文 { font-size: 14px; margin-top: 4px; }
+
+.指引条 {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.指引条 i {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--纸深);
+}
+
+.指引条 i.过 { background: var(--青); }
+.指引条 i.当 { background: var(--朱); }
+
+/* —— 手机：底部 tab —— */
+@media (max-width: 768px) {
+  .主界面 { padding-bottom: 0; }
+
+  .页签 {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--线);
+    border-bottom: 0;
+    background: rgba(250, 246, 236, .97);
+    backdrop-filter: blur(6px);
+  }
+
+  .页签 button {
+    min-height: 48px;
+    font-size: 13px;
+    letter-spacing: 0;
+    border-radius: 8px;
+  }
+
+  .事件点 { right: 12px; top: 2px; }
+
+  /* 内容不被底部 tab 遮住 */
+  .页 { padding: 12px 16px calc(72px + env(safe-area-inset-bottom)); }
+
+  /* 卡片化：圆角 12、间距 12、留白 16 */
+  .卡块, .指引卡 { border-radius: 12px; margin-bottom: 12px; }
+
+  /* 触区 ≥ 44px */
+  .行动格 button { min-height: 52px; }
+  .页签 button { min-height: 48px; }
+  .卡块 button, .背包签 button, .页 button { min-height: 44px; }
+  .行 button, .属性行 button { min-height: 44px; min-width: 44px; }
+
+  /* 正文 15px，标题 18—20，次要 13 */
+  .页 { font-size: 15px; }
+  .地点 .地名 { font-size: 20px; }
+  .卡块 .块题 { font-size: 13px; }
+  .小字, .地属, .人卡文, .属性来 { font-size: 13px; }
+
+  /* 日志：修行页顶部，最高 40vh 内部滚动 */
+  .日志区 {
+    height: auto;
+    max-height: 40vh;
+    border-radius: 12px;
+    border: 1px solid var(--线);
+    margin-bottom: 12px;
+    padding: 10px 12px;
+  }
+
+  .日志 { max-height: calc(40vh - 44px); }
+
+  .顶栏 { padding: 10px 16px; }
+}
+
+
+/* v1.8：日志头的存/读/删按钮在手机上也要够大 */
+@media (max-width: 768px) {
+  .日志区 .底钮 button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+}
+
+
+/* ================= v1.8.1 修复 ================= */
+
+/* 3. 底部 tab 文字竖排：强制单行，窄到 320 也不换行 */
+.页签 button {
+  white-space: nowrap;
+  font-size: 12px;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+@media (max-width: 360px) {
+  .页签 button { font-size: 11px; padding-left: 2px; padding-right: 2px; }
+}
+
+/* 4. 背包分类条：首尾完整可见 */
+.背包签 {
+  padding-inline: 16px;
+  scroll-padding-inline: 16px;
+  position: relative;
+}
+
+.背包签::before,
+.背包签::after {
+  content: "";
+  flex: 0 0 4px;
+}
+
+/* 5. 弹窗：底部按钮必须留在视口内 */
+.弹层框 {
+  max-height: calc(100vh - 56px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.弹层 .卡选 button:last-child {
+  margin-bottom: 4px;
+}
+
+/* 弹窗打开时隐藏修行页的指引卡，避免同一内容出现两次 */
+body.有弹层 .指引卡 { display: none !important; }
+
+
+/* v1.9：元气条 */
+.元气头 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--墨淡);
+  margin-bottom: 4px;
+}
+
+.元气槽 {
+  height: 6px;
+  background: var(--纸深);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.元气槽 i {
+  display: block;
+  height: 100%;
+  background: var(--青);
+  transition: width .3s;
+}
+
+.元气槽 i.枯 { background: var(--朱); }
+
+.委托卡 {
+  border: 1px solid var(--纸深);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.委托卡 .用 { margin-top: 6px; min-height: 44px; }
+
+/* v1.9：八页签在 390 宽下也要 >=44 宽 */
+.页签 { gap: 2px; padding-left: 4px; padding-right: 4px; }
+.页签 button { padding-left: 0; padding-right: 0; min-width: 44px; }
+@media (max-width: 360px) { .页签 button { min-width: 40px; font-size: 11px; } }
+
+
+/* v1.9.1：手机上弹层从 tab 栏上沿开始铺，不再和导航重叠 */
+@media (max-width: 768px) {
+  .弹层 { top: 0; left: 0; right: 0; bottom: calc(var(--tabh) + env(safe-area-inset-bottom)); padding: 8px 12px; }
+  .弹层框 { max-height: calc(100vh - var(--tabh) - env(safe-area-inset-bottom) - 16px); }
+}
+
+
+/* v1.9.1：日志区自己滚，追日志不许把外层页面带着滚 */
+.日志 { overflow-y: auto; overscroll-behavior: contain; }

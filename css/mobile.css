@@ -1,0 +1,294 @@
+/* mobile.css —— 手机端布局覆盖层
+ *
+ * 为什么单独一个文件、只用 media query：
+ * base.css 是桌面三栏（250px / 1fr / 300px）的骨架，直接改它会牵动桌面版；
+ * 这里只在窄屏下「重排」和「放大触控区」，不改任何结构、不需要 JS 参与。
+ * 加载顺序必须在 base.css 之后。
+ *
+ * 断点：
+ *   860px 以下 —— 平板竖屏 / 大屏手机：三栏开始塌成上下堆叠
+ *   520px 以下 —— 普通手机：进一步压缩顶栏、行动按钮固定两列
+ */
+
+/* ============ 860px：三栏塌成上下堆叠 ============ */
+@media (max-width: 860px) {
+  html, body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .主界面 {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* 顶栏：不再三列挤压，允许换行但不跳动 */
+  .顶栏 {
+    padding: 10px 14px;
+    gap: 6px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .顶栏段 {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .顶栏段.中 {
+    font-size: 12.5px;
+    color: var(--墨淡);
+  }
+  .姓名 { font-size: 15px; }
+  .境界 {
+    font-size: 12px;
+    padding: 1px 6px;
+  }
+
+  /* 骨架：grid → flex 纵向，并用 order 把「行动」提到最上面 */
+  .三栏 {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 0;
+  }
+  .栏 {
+    overflow: visible;
+    padding: 14px;
+    min-height: 0;
+  }
+  .中栏 { order: 1; }
+  .左栏 { order: 2; }
+  .右栏 { order: 3; }
+
+  /* 左栏：属性不再一列到底，改成两列小格，省一半高度 */
+  .左栏 {
+    border-right: 0;
+    border-top: 1px solid var(--线);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+    align-items: start;
+  }
+  .左栏 .块 {
+    margin-bottom: 14px;
+  }
+  .左栏 .块题 {
+    grid-column: 1 / -1;
+  }
+  .左栏 .进度 {
+    grid-column: 1 / -1;
+  }
+
+  /* 右栏：日志可滚动但不吃掉整屏 */
+  .右栏 {
+    border-left: 0;
+    border-top: 1px solid var(--线);
+    padding: 14px 14px 0;
+    display: flex;
+    flex-direction: column;
+  }
+  /* 日志（旧位置）在手机上不再出现；新的 .日志 规则在上面 */
+
+  /* 日志区：手机上放在顶栏下面，不固定高度，最多 8 行就内部滚。
+     用户要求：390px 宽时不用滚屏就能看见最新一条。 */
+  .日志区 {
+    height: auto;
+    max-height: 240px;
+    padding: 6px 12px 4px;
+    border-bottom: 1px solid var(--线);
+  }
+  .日志 {
+    max-height: 188px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    line-height: 1.8;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 0 0;
+  }
+  .日志头 { padding-bottom: 3px; }
+  .日志题 { font-size: 11px; letter-spacing: .14em; }
+  .日志区 .底钮 {
+    position: static;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+  }
+  .日志区 .底钮 button {
+    min-height: 26px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+  }
+
+  /* 存档条贴底，任何时候都能点 */
+  .底钮 {
+    position: sticky;
+    bottom: 0;
+    background: var(--纸);
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+    margin-top: 8px;
+    z-index: 5;
+  }
+  button.小 {
+    padding: 10px 0;
+    font-size: 13px;
+    min-height: 42px;
+  }
+
+  /* 行动：两列大按钮（触控 ≥44px） */
+  .行动格 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .行动格 button {
+    min-height: 64px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .行动格 button .小字,
+  .行动格 button span {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .去处 {
+    gap: 8px;
+  }
+  button.去 {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .坊市 {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+  }
+
+  /* 弹层：满宽、可滚动、按钮全宽好点 */
+  .弹层 {
+    padding: 12px;
+    align-items: flex-end;
+  }
+  .弹层框 {
+    max-width: 100%;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .弹层框 button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  /* 防溢出：长串文本、地名、物品名一律可断行 */
+  .块, .行, .条, .地名, .弹层框 {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ============ 520px：小屏手机再压一档 ============ */
+@media (max-width: 520px) {
+  .顶栏 {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .顶栏段.右 {
+    margin-left: auto;
+  }
+
+  .栏 { padding: 12px; }
+
+  /* 左栏改回单列，但每行更紧；属性名与数值贴两边 */
+  .左栏 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .行 {
+    font-size: 13.5px;
+    padding: 3px 0;
+  }
+
+  .行动格 button {
+    min-height: 60px;
+    font-size: 13.5px;
+  }
+
+  .日志 {
+    max-height: 176px;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .开场内 { padding: 0 18px; }
+  .开场 h1 { font-size: 44px; letter-spacing: .3em; }
+  .开场副 {
+    font-size: 12px;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+  .开场钮 { flex-direction: column; width: 100%; }
+  .开场钮 button { width: 100%; min-height: 52px; }
+
+  /* 顶栏三段：压成两行，时间与灵石同行，别占三行 */
+  .顶栏 { gap: 2px 10px; }
+  .顶栏段.中 {
+    flex: 1 1 auto;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .顶栏段.右 {
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+}
+
+/* ============ 横屏手机：高度很矮，日志再收一点 ============ */
+@media (max-width: 900px) and (max-height: 480px) {
+  .日志 { max-height: 26vh; }
+  .行动格 button { min-height: 52px; }
+}
+
+
+/* ============ v1.6：地图 / 记录 / 资质（窄屏） ============ */
+@media (max-width: 520px) {
+  .地点列 { grid-template-columns: 1fr; }
+  .弹层框 .地点卡 { min-height: 0; }
+  .记录列 { max-height: 40vh; }
+  .资行编辑 { gap: 6px; }
+  button.资减, button.资加 { width: 34px; height: 34px; }
+  .顶钮 { padding: 4px 8px; font-size: 11.5px; }
+}
+
+
+/* ============ v1.7：开始页 / 背包 / 行商（窄屏） ============ */
+@media (max-width: 520px) {
+  .月 { width: 54px; height: 54px; top: 10%; right: 12%; }
+  .开场内 { padding: 0 20px; }
+  .开场钮 { max-width: 100%; }
+  .开场钮 button { min-height: 50px; font-size: 15px; }
+  .货架 { grid-template-columns: 1fr 1fr; gap: 6px; }
+  button.货卡 { padding: 6px 8px; }
+  .货行 { font-size: 12.5px; }
+  .背包签 button { font-size: 11.5px; padding: 4px 8px; }
+  .槽钮 button { font-size: 12px; padding: 6px 0; }
+}
+
+
+/* v1.8：日志头的存/读/删在手机上必须 ≥44×44 */
+@media (max-width: 768px) {
+  .日志区 .底钮 button,
+  .日志区 .底钮 .小 {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+}
