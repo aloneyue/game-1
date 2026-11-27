@@ -1,45 +1,86 @@
-# Node
-node_modules/
-npm-debug.log*
-yarn-error.log*
-package-lock.json
+# 玄衡界 · 忽略规则
 
-# Android / Gradle
+# ── 本地备份与归档 ────────────────────────────────
+# 每改一大块之前手动复制一份，十几个加起来体积不小，不进仓库
+_bak_*/
+_bak_*
+_归档/
+_backup/
+*.bak
+
+# ── 构建产物：都能重新生成 ────────────────────────
+dist/
+pwa/
+*.html.tmp
+
+# ── Android 构建 ─────────────────────────────────
 android/.gradle/
 android/build/
 android/app/build/
-android/local.properties
+android/captures/
+android/.idea/
 *.iml
-.idea/
-captures/
-*.apk
-*.aab
+.cxx/
+local.properties
+android/local.properties
+
+# ── 签名文件：绝对不能进仓库 ──────────────────────
 *.jks
 *.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties
 
-# 打包产物
-dist/
+# ── 分发包：走 Release / 网盘 ─────────────────────
+*.apk
+*.apk.旧
+*.aab
 *.zip
-*.rar
 *.7z
+*.rar
 
-# 备份与归档目录
-_bak_*/
-_归档/
-交付_*/
+# ── 截图与验证残留 ───────────────────────────────
 qa/
+*.png.tmp
+edge_dom*.html
+_v16_flow.html
+screenshot_*.png
+debug_shot*.png
 
-# 系统与编辑器
-Thumbs.db
-desktop.ini
-.DS_Store
+# ── Node ────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+package-lock.json.bak
+
+# ── 编辑器与 IDE ─────────────────────────────────
 .vscode/
+!.vscode/settings.json.example
+.idea/
 *.swp
+*.swo
 *~
 
-# 运行日志与临时文件
+# ── 操作系统杂物 ─────────────────────────────────
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+._*
+
+# ── 本地路径配置 ─────────────────────────────────
+# 含绝对路径、本机工具链位置，每台机器不一样
+build.local.ps1
+path.local.*
+*.local.json
+env.local
+
+# ── 日志与临时文件 ───────────────────────────────
 *.log
-__pycache__/
-*.pyc
 tmp/
 temp/
+.cache/

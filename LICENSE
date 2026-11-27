@@ -1,0 +1,52 @@
+# 玄衡界 · 非商业使用许可 v1.0
+
+版权所有 (c) 2026 aloneyue。保留所有权利。
+
+本许可适用于本仓库内的全部内容，包括但不限于 JavaScript 源码、HTML/CSS、构建脚本、
+文档、设定文本、数值表以及随仓库分发的图片资源（以下统称"本项目"）。
+
+---
+
+## 一、你可以做的事
+
+1. **个人使用**：在自己的手机、电脑上运行本项目，怎么玩都行。
+2. **学习与研究**：阅读、复制、修改源码用于自己学习，包括把它改成你喜欢的版本自己玩。
+3. **非商业分享**：在不收取任何费用、不附带广告、不设置付费门槛的前提下，把原版或你修改后的版本分享给他人。
+4. **二次创作**：基于本项目的世界观、设定、代码写自己的分支版本，只要同样遵守本许可。
+
+以上行为不需要事先取得我的书面同意，也不需要付费。
+
+## 二、你不能做的事
+
+1. **商业使用**。包括但不限于：
+   - 把本项目或其修改版上架应用商店、游戏平台（含 Steam、TapTap、App Store、各安卓市场）并收费或内嵌广告；
+   - 以本项目为基础提供付费服务、付费会员、付费道具、打赏解锁；
+   - 将本项目的代码或素材用于商业产品、商业外包交付、企业内部商业项目；
+   - 出售、出租、转让本项目或基于本项目的衍生作品。
+2. **删除或修改版权声明**。分发时必须保留本许可文件及源码中的版权标注。
+3. **冒充原作者**。你可以说自己"改过这个游戏"，但不能声称原版是你做的。
+4. **以我的名义作出承诺**。本项目的作者不为你分发或修改后的版本背书。
+
+## 三、想商用怎么办
+
+来找我谈。取得书面授权后可以商用，授权条件单独约定。
+
+## 四、免责
+
+本项目按"现状"提供，不附带任何明示或暗示的担保。游戏过程中的存档丢失、设备发热、
+时间被消耗、因沉迷而耽误的正事，作者概不负责。使用即表示你接受这一点。
+
+## 五、许可的终止
+
+一旦你违反本许可的任何条款，本许可自动终止，你必须立即停止使用并删除本项目的所有副本。
+本许可终止不影响你在此前已合法获得的、他人基于本许可取得的权利。
+
+---
+
+## English Summary (non-binding)
+
+This project is **source-available for personal, educational and non-commercial use only**.
+You may run, study, modify and redistribute it for free, provided you keep this notice and
+do not use it commercially (no paid distribution, no ads, no paid services, no inclusion in
+commercial products). Commercial use requires prior written permission from the author.
+Provided "as is", without warranty of any kind. The Chinese text above is the authoritative version.
